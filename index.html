@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agam Bola — Mechatronics Engineer</title>
+<meta name="description" content="Agam Bola — Mechatronics Engineering student at TMU. Robotics, embedded systems, and control systems projects.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agam Bola — Mechatronics Engineer">
+<meta property="og:description" content="Robotics, embedded systems, and mechanical design projects from a TMU mechatronics student.">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agam Bola — Mechatronics Engineer">
+<meta name="twitter:image" content="/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="circuit-bg"></canvas>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">AGAM<span>.</span>BOLA</div>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" id="hero">
+    <canvas id="hero-model" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="badge" data-hero><span class="dot"></span> Mechatronics Engineering</div>
+      <h1 data-hero>Agam Bola</h1>
+      <div class="typewriter-line" data-hero>
+        <span class="prompt">~/</span>
+        <span id="typewriter"></span><span class="cursor"></span>
+      </div>
+      <p class="lede" data-hero>Third-year mechatronics student at TMU, building at the intersection of mechanical design, embedded electronics, and the software that controls them.</p>
+      <div class="hero-ctas" data-hero>
+        <a href="#projects" class="btn primary">View projects</a>
+        <a href="https://github.com/yourhandle" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
+      </div>
+      <div class="scroll-cue" data-hero>
+        <span>SCROLL</span>
+        <span class="line"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="telemetry mono">
+    <div class="wrap telemetry-inner">
+      <span><span class="t-label">STATUS</span> <span class="t-dot"></span> ONLINE</span>
+      <span><span class="t-label">LOCAL TIME</span> <span id="tele-time">--:--:--</span></span>
+      <span><span class="t-label">SCROLL</span> <span id="tele-scroll">0%</span></span>
+      <span class="hide-sm"><span class="t-label">BUILD</span> v1.0.0</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">ABOUT</div>
+        <h2>A little bit of everything, on purpose</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I'm going into my third year of Mechatronics Engineering at TMU, which means I get to be a little bit mechanical engineer, a little bit electrical engineer, and a little bit software developer — and I like it that way.</p>
+          <p>I'm drawn to projects where a physical system needs to be sensed, controlled, and reasoned about: robotics, automation, and the embedded systems underneath them. Outside coursework, I like taking things apart to understand how they work, then rebuilding them better.</p>
+          <p>Right now I'm looking for opportunities to apply what I'm learning to real hardware — a co-op, a research project, or something I'm building on my own.</p>
+        </div>
+        <div class="stat-panel panel reveal">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="stat-row"><span class="k">PROGRAM</span><span class="v">B.Eng, Mechatronics</span></div>
+          <div class="stat-row"><span class="k">SCHOOL</span><span class="v">Toronto Metropolitan Univ.</span></div>
+          <div class="stat-row"><span class="k">YEAR</span><span class="v">3rd, entering fall 2026</span></div>
+          <div class="stat-row"><span class="k">LOCATION</span><span class="v">Toronto, ON</span></div>
+          <div class="stat-row"><span class="k">STATUS</span><span class="v accent-amber">Open to co-op</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">EXPERIENCE &amp; EDUCATION</div>
+        <h2>Where the hands-on work happens</h2>
+      </div>
+      <div class="exed-grid">
+        <div class="exed-card panel reveal">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="exed-top">
+            <div class="exed-mark">YOUR CO.<small>PLACEHOLDER — SWAP IN YOUR OWN</small></div>
+            <span class="tag amber">Summer 2027</span>
+          </div>
+          <h3>Robotics / Hardware Intern</h3>
+          <div class="sub">Placeholder Company · City, Prov.</div>
+          <p>Swap this for your first co-op or internship once you land one — testing, embedded firmware, or hardware validation work fits well here.</p>
+        </div>
+        <div class="exed-card panel reveal">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="exed-top">
+            <div class="exed-mark">TMU<small>TORONTO METROPOLITAN UNIV.</small></div>
+            <span class="tag">2024 — 2028</span>
+          </div>
+          <h3>Mechatronics Engineering</h3>
+          <div class="sub">B.Eng, entering 3rd year</div>
+          <p>Coursework spanning mechanical design, circuits and embedded systems, control theory, and programming — the full mechatronics stack.</p>
+          <a href="#" class="exed-link">View courses →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">SKILLS</div>
+        <h2>Three disciplines, one system</h2>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-col">
+          <h3>MECHANICAL</h3>
+          <ul>
+            <li>SolidWorks / CAD modeling</li>
+            <li>GD&amp;T &amp; technical drawing</li>
+            <li>3D printing &amp; rapid prototyping</li>
+            <li>Statics, dynamics, materials</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>ELECTRICAL</h3>
+          <ul>
+            <li>Circuit design &amp; PCB layout</li>
+            <li>Microcontrollers (Arduino, STM32)</li>
+            <li>Sensors &amp; actuators</li>
+            <li>Digital logic &amp; signals</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>SOFTWARE</h3>
+          <ul>
+            <li>Python &amp; C/C++</li>
+            <li>MATLAB / Simulink</li>
+            <li>Control systems basics</li>
+            <li>Git &amp; version control</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">SELECTED PROJECTS</div>
+        <h2>Building systems that sense, move, and decide</h2>
+      </div>
+
+      <div class="proj-grid tilt-scene">
+        <div class="proj-card panel reveal" data-project="line-follower">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top">
+            <div class="proj-icon">&lt;/&gt;</div>
+            <span class="proj-num mono">01</span>
+          </div>
+          <h3>Line-Following Robot</h3>
+          <p class="desc">Placeholder — swap in your real project. Two-wheeled autonomous robot using IR sensors and a PID loop to follow a track.</p>
+          <div class="stack"><span>Arduino</span><span>C++</span><span>PID</span></div>
+          <a href="#" class="proj-link" data-project="line-follower">View project →</a>
+        </div>
+
+        <div class="proj-card panel reveal" data-project="pcb-power">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top">
+            <div class="proj-icon">&lt;/&gt;</div>
+            <span class="proj-num mono">02</span>
+          </div>
+          <h3>Custom PCB Power Board</h3>
+          <p class="desc">Placeholder — swap in your real project. Designed and fabricated a regulated power distribution PCB, schematic through layout.</p>
+          <div class="stack"><span>KiCad</span><span>PCB</span></div>
+          <a href="#" class="proj-link" data-project="pcb-power">View project →</a>
+        </div>
+
+        <div class="proj-card panel reveal" data-project="cad-mechanism">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top">
+            <div class="proj-icon">&lt;/&gt;</div>
+            <span class="proj-num mono">03</span>
+          </div>
+          <h3>CAD Mechanism Study</h3>
+          <p class="desc">Placeholder — swap in your real project. Modeled and simulated a four-bar linkage, analyzing motion before manufacturing drawings.</p>
+          <div class="stack"><span>SolidWorks</span><span>Motion Study</span></div>
+          <a href="#" class="proj-link" data-project="cad-mechanism">View project →</a>
+        </div>
+      </div>
+
+      <div class="view-all-wrap reveal">
+        <button class="view-all-btn" id="viewAllBtn">View all projects <span class="chev">⌄</span></button>
+      </div>
+
+      <div id="more-projects" class="tilt-scene">
+        <div class="proj-card panel" data-project="sensor-fusion">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">04</span></div>
+          <h3>Sensor Fusion Rig</h3>
+          <p class="desc">Placeholder project. Combined IMU and encoder data for more reliable position estimates on a small rover.</p>
+          <div class="stack"><span>Python</span><span>IMU</span><span>Kalman Filter</span></div>
+          <a href="#" class="proj-link" data-project="sensor-fusion">View project →</a>
+        </div>
+        <div class="proj-card panel" data-project="gripper">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">05</span></div>
+          <h3>3D-Printed Gripper</h3>
+          <p class="desc">Placeholder project. Designed a compliant gripper mechanism for a robotic arm, iterated across three print revisions.</p>
+          <div class="stack"><span>SolidWorks</span><span>3D Printing</span></div>
+          <a href="#" class="proj-link" data-project="gripper">View project →</a>
+        </div>
+        <div class="proj-card panel" data-project="home-hub">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">06</span></div>
+          <h3>Home Automation Hub</h3>
+          <p class="desc">Placeholder project. ESP32-based hub reading room sensors and controlling relays over a small local dashboard.</p>
+          <div class="stack"><span>ESP32</span><span>C++</span><span>IoT</span></div>
+          <a href="#" class="proj-link" data-project="home-hub">View project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">CONTACT</div>
+        <h2>Let's build something</h2>
+      </div>
+      <div class="pinout reveal">
+        <a class="pin" href="mailto:your.email@example.com">
+          <span class="pin-num mono">PIN 1</span>
+          <span class="pin-label mono">EMAIL</span>
+          <span class="pin-value">your.email@example.com</span>
+        </a>
+        <a class="pin" href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">
+          <span class="pin-num mono">PIN 2</span>
+          <span class="pin-label mono">LINKEDIN</span>
+          <span class="pin-value">/in/yourhandle</span>
+        </a>
+        <a class="pin" href="https://github.com/yourhandle" target="_blank" rel="noopener">
+          <span class="pin-num mono">PIN 3</span>
+          <span class="pin-label mono">GITHUB</span>
+          <span class="pin-value">@yourhandle</span>
+        </a>
+        <a class="pin" href="#">
+          <span class="pin-num mono">PIN 4</span>
+          <span class="pin-label mono">RESUME</span>
+          <span class="pin-value">Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Agam Bola</span>
+  <span>Built with Vite &amp; GSAP</span>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-panel panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="tick-bl"></div><div class="tick-br"></div>
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal-banner"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <h3 id="modal-title"></h3>
+        <span class="tag" id="modal-status"></span>
+      </div>
+      <div class="stack" id="modal-stack"></div>
+      <div class="modal-section">
+        <h4>Problem</h4>
+        <p id="modal-problem"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Approach</h4>
+        <p id="modal-approach"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Result</h4>
+        <p id="modal-result"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
