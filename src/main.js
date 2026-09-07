@@ -3,17 +3,23 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initCircuitBackground } from './circuit-bg.js';
 import { projects } from './projects-data.js';
+import { terms } from './academics-data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /* ---------------- Circuit-trace background ---------------- */
 initCircuitBackground(document.getElementById('circuit-bg'));
 
-/* ---------------- 3D hero model (code-split: loads just after first paint) ---------------- */
-let heroModel = { setScrollProgress() {} }; // no-op until the module streams in
-import('./hero-model.js').then(({ initHeroModel }) => {
-  heroModel = initHeroModel(document.getElementById('hero-model'));
-});
+/* ---------------- 3D hero model (desktop only — code-split, loads after first paint) ---------------- */
+let heroModel = { setScrollProgress() {} }; // no-op on mobile or until the module streams in
+const heroCanvas = document.getElementById('hero-model');
+if (window.innerWidth > 860 && heroCanvas) {
+  import('./hero-model.js').then(({ initHeroModel }) => {
+    heroModel = initHeroModel(heroCanvas);
+  });
+} else if (heroCanvas) {
+  heroCanvas.style.display = 'none';
+}
 
 /* ---------------- Hero entrance ---------------- */
 gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -78,6 +84,83 @@ function updateScrollPct() {
 window.addEventListener('scroll', updateScrollPct, { passive: true });
 updateScrollPct();
 
+/* ---------------- Academics accordion ---------------- */
+const academicsList = document.getElementById('academicsList');
+
+function courseRowHTML(course) {
+  return `
+    <div class="course-row" data-code="${course.code}">
+      <span class="course-code mono">${course.code}</span>
+      <span class="course-name">${course.name}</span>
+      <span class="course-chev mono">▸</span>
+    </div>
+    <div class="course-notes">
+      <div class="course-notes-inner">
+        ${
+          course.notes
+            ? `<a href="${course.notes}" target="_blank" rel="noopener">📄 Open course notes (PDF) →</a>`
+            : `<span class="no-notes">Notes not uploaded yet.</span>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function termHTML(term) {
+  return `
+    <div class="academic-term panel" data-term="${term.id}">
+      <div class="tick-bl"></div><div class="tick-br"></div>
+      <div class="academic-term-head">
+        <h3>${term.label}</h3>
+        <span class="term-meta"><span>${term.courses.length} courses</span><span class="chev">⌄</span></span>
+      </div>
+      <div class="term-courses">
+        <div class="term-courses-inner">
+          ${term.courses.map(courseRowHTML).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+if (academicsList) {
+  academicsList.innerHTML = terms.map(termHTML).join('');
+
+  academicsList.querySelectorAll('.academic-term').forEach((termEl, i) => {
+    const head = termEl.querySelector('.academic-term-head');
+    const body = termEl.querySelector('.term-courses');
+    const isLast = i === terms.length - 1; // open the most recent term by default
+
+    function setOpen(open) {
+      termEl.classList.toggle('open', open);
+      if (open) {
+        gsap.set(body, { height: 'auto' });
+        const h = body.offsetHeight;
+        gsap.fromTo(body, { height: 0 }, { height: h, duration: 0.4, ease: 'power2.out', onComplete: () => gsap.set(body, { height: 'auto' }) });
+      } else {
+        gsap.to(body, { height: 0, duration: 0.35, ease: 'power2.in' });
+      }
+    }
+
+    head.addEventListener('click', () => setOpen(!termEl.classList.contains('open')));
+    if (isLast) setOpen(true);
+  });
+
+  academicsList.querySelectorAll('.course-row').forEach((row) => {
+    const notes = row.nextElementSibling; // .course-notes
+    row.addEventListener('click', () => {
+      const open = row.classList.toggle('open');
+      if (open) {
+        gsap.set(notes, { height: 'auto' });
+        const h = notes.offsetHeight;
+        gsap.fromTo(notes, { height: 0 }, { height: h, duration: 0.3, ease: 'power2.out', onComplete: () => gsap.set(notes, { height: 'auto' }) });
+      } else {
+        gsap.to(notes, { height: 0, duration: 0.25, ease: 'power2.in' });
+      }
+    });
+  });
+}
+
 /* ---------------- Scroll-triggered reveals ---------------- */
 gsap.utils.toArray('.reveal').forEach((el) => {
   gsap.to(el, {
@@ -100,7 +183,8 @@ gsap.utils.toArray('.proj-grid .proj-card').forEach((el, i) => {
   });
 });
 
-/* ---------------- Tilt/parallax project cards ---------------- */
+/* ---------------- Tilt/parallax project cards (skip on touch — a hover effect makes no sense there) ---------------- */
+const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 function attachTilt(card) {
   const maxTilt = 8;
   function onMove(e) {
@@ -126,7 +210,25 @@ function attachTilt(card) {
   card.addEventListener('pointermove', onMove);
   card.addEventListener('pointerleave', onLeave);
 }
-document.querySelectorAll('.proj-card').forEach(attachTilt);
+if (supportsHover) {
+  document.querySelectorAll('.proj-card').forEach(attachTilt);
+}
+
+/* ---------------- Mobile nav ---------------- */
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+if (navToggle && mobileMenu) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.classList.remove('open');
+    });
+  });
+}
 
 /* ---------------- View all projects (animated expand) ---------------- */
 const viewAllBtn = document.getElementById('viewAllBtn');

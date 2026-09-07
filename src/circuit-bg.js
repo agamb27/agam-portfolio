@@ -69,8 +69,8 @@ export function initCircuitBackground(canvas) {
           const baseAlpha = (1 - d / MAX_DIST) * 0.12;
           const alpha = baseAlpha + proximity * 0.35;
           ctx.strokeStyle = proximity > 0.15
-            ? `rgba(79, 209, 197, ${Math.min(alpha, 0.6)})`
-            : `rgba(79, 209, 197, ${alpha})`;
+            ? `rgba(138, 148, 132, ${Math.min(alpha, 0.6)})`
+            : `rgba(138, 148, 132, ${alpha})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -86,8 +86,8 @@ export function initCircuitBackground(canvas) {
       const proximity = Math.max(0, 1 - mdist / 200);
       const r = 1.4 + proximity * 1.8;
       ctx.fillStyle = proximity > 0.2
-        ? `rgba(255, 138, 61, ${0.4 + proximity * 0.5})`
-        : `rgba(79, 209, 197, 0.35)`;
+        ? `rgba(201, 98, 44, ${0.4 + proximity * 0.5})`
+        : `rgba(138, 148, 132, 0.35)`;
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -103,7 +103,7 @@ export function initCircuitBackground(canvas) {
       }
       const x = p.a.x + (p.b.x - p.a.x) * p.t;
       const y = p.a.y + (p.b.y - p.a.y) * p.t;
-      ctx.fillStyle = 'rgba(255, 138, 61, 0.9)';
+      ctx.fillStyle = 'rgba(201, 98, 44, 0.9)';
       ctx.beginPath();
       ctx.arc(x, y, 2.2, 0, Math.PI * 2);
       ctx.fill();

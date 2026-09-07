@@ -28,16 +28,28 @@
     <div class="brand">AGAM<span>.</span>BOLA</div>
     <ul class="navlinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#academics">Academics</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#academics">Academics</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
 </header>
 
 <main>
   <section class="hero wrap" id="hero">
     <canvas id="hero-model" aria-hidden="true"></canvas>
+    <div class="hero-scrim"></div>
     <div class="hero-content">
       <div class="badge" data-hero><span class="dot"></span> Mechatronics Engineering</div>
       <h1 data-hero>Agam Bola</h1>
@@ -88,6 +100,16 @@
           <div class="stat-row"><span class="k">STATUS</span><span class="v accent-amber">Open to co-op</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="academics">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">ACADEMICS</div>
+        <h2>Coursework, term by term</h2>
+      </div>
+      <div class="academics-list reveal" id="academicsList"></div>
     </div>
   </section>
 

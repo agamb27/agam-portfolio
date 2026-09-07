@@ -31,7 +31,7 @@ function makeGearMesh(teeth, outerRadius, innerRadius, hubRadius, depth, color) 
   const shape = createGearShape(teeth, outerRadius, innerRadius, hubRadius);
   const geometry = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 2 });
   const edges = new THREE.EdgesGeometry(geometry, 1);
-  const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.85 });
+  const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.5 });
   return new THREE.LineSegments(edges, material);
 }
 
@@ -45,11 +45,11 @@ export function initHeroModel(canvas) {
 
   const group = new THREE.Group();
 
-  const bigGear = makeGearMesh(20, 4.2, 3.7, 0.9, 0.35, 0xff8a3d);
+  const bigGear = makeGearMesh(20, 4.2, 3.7, 0.9, 0.35, 0xc9622c);
   bigGear.position.set(-1.6, 0, 0);
   group.add(bigGear);
 
-  const smallGear = makeGearMesh(12, 2.4, 2.05, 0.6, 0.35, 0x4fd1c5);
+  const smallGear = makeGearMesh(12, 2.4, 2.05, 0.6, 0.35, 0x8a9484);
   smallGear.position.set(3.0, 0.2, 0.4);
   group.add(smallGear);
 
@@ -111,8 +111,8 @@ export function initHeroModel(canvas) {
     const mat1 = bigGear.material;
     const mat2 = smallGear.material;
     const fade = Math.max(0, 1 - scrollProgress * 1.4);
-    mat1.opacity = 0.85 * fade;
-    mat2.opacity = 0.85 * fade;
+    mat1.opacity = 0.5 * fade;
+    mat2.opacity = 0.5 * fade;
 
     renderer.render(scene, camera);
     requestAnimationFrame(animate);

@@ -20,9 +20,18 @@ npm run dev
 
 Opens at `http://localhost:5173`. Edit `index.html` for content/structure, `src/style.css` for styling, `src/main.js` for animation behavior.
 
+## Adding your course notes (Academics section)
+
+1. Drop each course's PDF into `public/notes/` — e.g. `public/notes/mte202.pdf`.
+2. Open `src/academics-data.js` and set that course's `notes` field to the matching path, e.g. `notes: '/notes/mte202.pdf'`.
+3. Leave `notes: null` for any course you haven't uploaded yet — it'll show "Notes not uploaded yet." instead of a broken link.
+
+This works because everything in `public/` gets copied straight into the built site and served from your own domain — no GitHub raw links or third-party file hosting needed. The only thing to watch is repo size if you have many large PDFs; a few hundred KB–few MB each (typical for compiled LaTeX notes) is completely fine.
+
 ## Content to personalize
 
 - Replace all placeholder projects in `index.html` **and** `src/projects-data.js` (the modal reads from the data file — keep the `data-project` id the same in both places, or update both)
+- Edit `src/academics-data.js` to match your real terms and courses
 - Update the email, LinkedIn, GitHub links, and resume link in the Contact section
 - Swap the "YOUR CO." experience card once you have a real internship/co-op
 - Update `View courses →` link under Education
