@@ -30,6 +30,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#academics">Academics</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#simulator">Simulator</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -41,6 +42,7 @@
     <a href="#about">About</a>
     <a href="#academics">Academics</a>
     <a href="#experience">Experience</a>
+    <a href="#simulator">Simulator</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </div>
@@ -183,6 +185,44 @@
     </div>
   </section>
 
+  <section id="simulator">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">INTERACTIVE DEMO</div>
+        <h2>Tune a PID controller yourself</h2>
+      </div>
+      <p class="sim-intro reveal">This is the same kind of control loop used to keep a robot arm, drone, or motor on target. Drag the sliders and watch how the system responds — too aggressive and it overshoots and oscillates, too weak and it never quite gets there.</p>
+      <div class="sim-layout reveal">
+        <div class="sim-chart-wrap panel">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <canvas id="pidChart"></canvas>
+          <div class="sim-legend mono">
+            <span><span class="dot amber"></span> System response</span>
+            <span><span class="dot sage"></span> Target</span>
+          </div>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-slider">
+            <div class="sim-slider-head"><label for="kp">P — Proportional</label><span class="sim-val" id="kpVal">2.00</span></div>
+            <input type="range" id="kp" min="0" max="10" step="0.1" value="2">
+            <p class="sim-hint">Reacts to how far off the target it currently is.</p>
+          </div>
+          <div class="sim-slider">
+            <div class="sim-slider-head"><label for="ki">I — Integral</label><span class="sim-val" id="kiVal">0.30</span></div>
+            <input type="range" id="ki" min="0" max="5" step="0.05" value="0.3">
+            <p class="sim-hint">Fixes small errors that linger over time.</p>
+          </div>
+          <div class="sim-slider">
+            <div class="sim-slider-head"><label for="kd">D — Derivative</label><span class="sim-val" id="kdVal">0.80</span></div>
+            <input type="range" id="kd" min="0" max="5" step="0.05" value="0.8">
+            <p class="sim-hint">Eases off when approaching the target fast, to avoid overshoot.</p>
+          </div>
+          <button class="btn ghost" id="simReset" type="button">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
       <div class="section-head reveal">
@@ -229,34 +269,7 @@
       </div>
 
       <div class="view-all-wrap reveal">
-        <button class="view-all-btn" id="viewAllBtn">View all projects <span class="chev">⌄</span></button>
-      </div>
-
-      <div id="more-projects" class="tilt-scene">
-        <div class="proj-card panel" data-project="sensor-fusion">
-          <div class="tick-bl"></div><div class="tick-br"></div>
-          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">04</span></div>
-          <h3>Sensor Fusion Rig</h3>
-          <p class="desc">Placeholder project. Combined IMU and encoder data for more reliable position estimates on a small rover.</p>
-          <div class="stack"><span>Python</span><span>IMU</span><span>Kalman Filter</span></div>
-          <a href="#" class="proj-link" data-project="sensor-fusion">View project →</a>
-        </div>
-        <div class="proj-card panel" data-project="gripper">
-          <div class="tick-bl"></div><div class="tick-br"></div>
-          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">05</span></div>
-          <h3>3D-Printed Gripper</h3>
-          <p class="desc">Placeholder project. Designed a compliant gripper mechanism for a robotic arm, iterated across three print revisions.</p>
-          <div class="stack"><span>SolidWorks</span><span>3D Printing</span></div>
-          <a href="#" class="proj-link" data-project="gripper">View project →</a>
-        </div>
-        <div class="proj-card panel" data-project="home-hub">
-          <div class="tick-bl"></div><div class="tick-br"></div>
-          <div class="proj-top"><div class="proj-icon">&lt;/&gt;</div><span class="proj-num mono">06</span></div>
-          <h3>Home Automation Hub</h3>
-          <p class="desc">Placeholder project. ESP32-based hub reading room sensors and controlling relays over a small local dashboard.</p>
-          <div class="stack"><span>ESP32</span><span>C++</span><span>IoT</span></div>
-          <a href="#" class="proj-link" data-project="home-hub">View project →</a>
-        </div>
+        <a class="view-all-btn" href="/projects">View all projects (6) <span class="chev">→</span></a>
       </div>
     </div>
   </section>

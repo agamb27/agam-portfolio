@@ -2,8 +2,11 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initCircuitBackground } from './circuit-bg.js';
-import { projects } from './projects-data.js';
+import { initProjectModal } from './project-modal.js';
+import { enableTilt } from './tilt.js';
+import { initMobileNav } from './nav.js';
 import { terms } from './academics-data.js';
+import { simulate, drawPidChart } from './pid-sim.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,9 +24,7 @@ if (window.innerWidth > 860 && heroCanvas) {
   heroCanvas.style.display = 'none';
 }
 
-/* ---------------- Hero entrance ---------------- */
-gsap.timeline({ defaults: { ease: 'power3.out' } })
-  .from('[data-hero]', { opacity: 0, y: 24, duration: 0.8, stagger: 0.12 });
+/* ---------------- Hero entrance is pure CSS now (see style.css) ---------------- */
 
 /* ---------------- Scroll-scrubbed hero animation ---------------- */
 // As the hero section scrolls out of view, the gear assembly tumbles
@@ -85,7 +86,8 @@ window.addEventListener('scroll', updateScrollPct, { passive: true });
 updateScrollPct();
 
 /* ---------------- Academics accordion ---------------- */
-const academicsList = document.getElementById('academicsList');
+try {
+  const academicsList = document.getElementById('academicsList');
 
 function courseRowHTML(course) {
   return `
@@ -160,9 +162,16 @@ if (academicsList) {
     });
   });
 }
+} catch (err) {
+  console.error('Academics section failed to render:', err);
+}
 
-/* ---------------- Scroll-triggered reveals ---------------- */
+/* ---------------- Scroll-triggered reveals ----------------
+   Elements are visible by default in CSS; we only hide them here,
+   in JS, right before animating — so if this script never runs,
+   nothing is ever stuck invisible. */
 gsap.utils.toArray('.reveal').forEach((el) => {
+  gsap.set(el, { opacity: 0, y: 22 });
   gsap.to(el, {
     opacity: 1,
     y: 0,
@@ -173,6 +182,7 @@ gsap.utils.toArray('.reveal').forEach((el) => {
 });
 
 gsap.utils.toArray('.proj-grid .proj-card').forEach((el, i) => {
+  gsap.set(el, { opacity: 0, y: 22 });
   gsap.to(el, {
     opacity: 1,
     y: 0,
@@ -183,125 +193,52 @@ gsap.utils.toArray('.proj-grid .proj-card').forEach((el, i) => {
   });
 });
 
-/* ---------------- Tilt/parallax project cards (skip on touch — a hover effect makes no sense there) ---------------- */
-const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-function attachTilt(card) {
-  const maxTilt = 8;
-  function onMove(e) {
-    const rect = card.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotY = (px - 0.5) * maxTilt * 2;
-    const rotX = (0.5 - py) * maxTilt * 2;
-    gsap.to(card, {
-      rotateX: rotX,
-      rotateY: rotY,
-      translateY: -4,
-      duration: 0.3,
-      ease: 'power2.out',
-      overwrite: true,
-    });
-    card.style.setProperty('--mx', `${px * 100}%`);
-    card.style.setProperty('--my', `${py * 100}%`);
-  }
-  function onLeave() {
-    gsap.to(card, { rotateX: 0, rotateY: 0, translateY: 0, duration: 0.5, ease: 'power2.out', overwrite: true });
-  }
-  card.addEventListener('pointermove', onMove);
-  card.addEventListener('pointerleave', onLeave);
-}
-if (supportsHover) {
-  document.querySelectorAll('.proj-card').forEach(attachTilt);
-}
+/* ---------------- Tilt/parallax project cards ---------------- */
+enableTilt('.proj-card');
 
 /* ---------------- Mobile nav ---------------- */
-const navToggle = document.getElementById('navToggle');
-const mobileMenu = document.getElementById('mobileMenu');
-if (navToggle && mobileMenu) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    navToggle.classList.toggle('open', isOpen);
-  });
-  mobileMenu.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      navToggle.classList.remove('open');
-    });
-  });
-}
+initMobileNav();
 
-/* ---------------- View all projects (animated expand) ---------------- */
-const viewAllBtn = document.getElementById('viewAllBtn');
-const moreProjects = document.getElementById('more-projects');
-let expanded = false;
+/* ---------------- Deep-dive project modal (shared module) ---------------- */
+initProjectModal();
 
-viewAllBtn.addEventListener('click', () => {
-  expanded = !expanded;
-  viewAllBtn.classList.toggle('open', expanded);
-  viewAllBtn.firstChild.textContent = expanded ? 'Hide extra projects ' : 'View all projects ';
+/* ---------------- PID simulator ---------------- */
+try {
+  const canvas = document.getElementById('pidChart');
+  const kp = document.getElementById('kp');
+  const ki = document.getElementById('ki');
+  const kd = document.getElementById('kd');
+  const kpVal = document.getElementById('kpVal');
+  const kiVal = document.getElementById('kiVal');
+  const kdVal = document.getElementById('kdVal');
+  const resetBtn = document.getElementById('simReset');
 
-  if (expanded) {
-    gsap.set(moreProjects, { display: 'grid', height: 'auto' });
-    const fullHeight = moreProjects.offsetHeight;
-    gsap.fromTo(
-      moreProjects,
-      { height: 0, opacity: 0, marginTop: 0 },
-      {
-        height: fullHeight, opacity: 1, marginTop: 20, duration: 0.5, ease: 'power2.out',
-        onComplete: () => gsap.set(moreProjects, { height: 'auto' }),
-      }
-    );
-    gsap.fromTo(
-      moreProjects.querySelectorAll('.proj-card'),
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, delay: 0.15, ease: 'power2.out' }
-    );
-  } else {
-    gsap.to(moreProjects, { height: 0, opacity: 0, marginTop: 0, duration: 0.4, ease: 'power2.in' });
+  if (canvas && kp && ki && kd) {
+    const DEFAULTS = { kp: 2, ki: 0.3, kd: 0.8 };
+
+    function render() {
+      const kpN = parseFloat(kp.value);
+      const kiN = parseFloat(ki.value);
+      const kdN = parseFloat(kd.value);
+      kpVal.textContent = kpN.toFixed(2);
+      kiVal.textContent = kiN.toFixed(2);
+      kdVal.textContent = kdN.toFixed(2);
+      const points = simulate(kpN, kiN, kdN);
+      drawPidChart(canvas, points, 1);
+    }
+
+    [kp, ki, kd].forEach((el) => el.addEventListener('input', render));
+    window.addEventListener('resize', render);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        kp.value = DEFAULTS.kp;
+        ki.value = DEFAULTS.ki;
+        kd.value = DEFAULTS.kd;
+        render();
+      });
+    }
+    render();
   }
-});
-
-/* ---------------- Deep-dive project modal ---------------- */
-const overlay = document.getElementById('modal-overlay');
-const modalClose = document.getElementById('modal-close');
-const modalTitle = document.getElementById('modal-title');
-const modalStatus = document.getElementById('modal-status');
-const modalStack = document.getElementById('modal-stack');
-const modalProblem = document.getElementById('modal-problem');
-const modalApproach = document.getElementById('modal-approach');
-const modalResult = document.getElementById('modal-result');
-
-function openModal(id) {
-  const p = projects[id];
-  if (!p) return;
-  modalTitle.textContent = p.title;
-  modalStatus.textContent = p.status;
-  modalStatus.classList.toggle('amber', p.status.toLowerCase().includes('progress'));
-  modalStack.innerHTML = p.stack.map((s) => `<span>${s}</span>`).join('');
-  modalProblem.textContent = p.problem;
-  modalApproach.textContent = p.approach;
-  modalResult.textContent = p.result;
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+} catch (err) {
+  console.error('PID simulator failed to init:', err);
 }
-
-function closeModal() {
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.addEventListener('click', (e) => {
-  const link = e.target.closest('.proj-link');
-  if (link) {
-    e.preventDefault();
-    openModal(link.dataset.project);
-  }
-});
-
-modalClose.addEventListener('click', closeModal);
-overlay.addEventListener('click', (e) => {
-  if (e.target === overlay) closeModal();
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
-});

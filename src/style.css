@@ -90,9 +90,11 @@ nav.wrap{ display:flex; align-items:center; justify-content:space-between; heigh
 .mobile-menu a:hover{ color:var(--amber); }
 .mobile-menu.open{ display:flex; }
 
-/* ---- reveal-on-scroll (GSAP toggles .in) ---- */
-.reveal{ opacity:0; transform:translateY(22px); }
-.reveal.in{ opacity:1; transform:translateY(0); }
+/* ---- reveal-on-scroll ----
+   Default state is VISIBLE. GSAP explicitly hides these via gsap.set()
+   right before wiring up ScrollTrigger, so if the JS bundle is ever slow,
+   blocked, or throws, content is never stuck invisible. */
+.reveal{ }
 
 /* ---- Panel utility ---- */
 .panel{ position:relative; background:var(--panel); border:1px solid var(--line); }
@@ -125,6 +127,16 @@ nav.wrap{ display:flex; align-items:center; justify-content:space-between; heigh
   position:relative; z-index:1;
   text-align:center; display:flex; flex-direction:column; align-items:center;
 }
+/* Pure CSS entrance — never depends on JS having loaded, so slow or
+   blocked scripts can never leave hero content invisible. */
+@keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+.hero-content [data-hero]{ animation:heroIn 0.6s ease both; }
+.hero-content [data-hero]:nth-child(1){ animation-delay:0s; }
+.hero-content [data-hero]:nth-child(2){ animation-delay:0.08s; }
+.hero-content [data-hero]:nth-child(3){ animation-delay:0.16s; }
+.hero-content [data-hero]:nth-child(4){ animation-delay:0.24s; }
+.hero-content [data-hero]:nth-child(5){ animation-delay:0.32s; }
+.hero-content [data-hero]:nth-child(6){ animation-delay:0.4s; }
 .badge{
   display:inline-flex; align-items:center; gap:8px; position:relative;
   font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--text-dim);
@@ -196,6 +208,80 @@ nav.wrap{ display:flex; align-items:center; justify-content:space-between; heigh
   background:var(--teal); box-shadow:0 0 6px var(--teal); margin-right:5px;
 }
 @media (max-width:600px){ .telemetry .hide-sm{ display:none; } }
+
+/* ---- Projects page (/projects) ---- */
+.projects-page-hero{ padding:140px 0 100px; }
+.back-link{
+  display:inline-block; color:var(--text-dim); text-decoration:none;
+  font-size:0.82rem; margin-bottom:28px; transition:color 0.15s ease;
+}
+.back-link:hover{ color:var(--amber); }
+.search-box{
+  display:flex; align-items:center; gap:10px;
+  border:1px solid var(--line); background:var(--panel-2);
+  padding:14px 18px; margin-bottom:36px; max-width:480px;
+}
+.search-box input{
+  background:transparent; border:none; outline:none; color:var(--text);
+  font-family:'IBM Plex Mono', monospace; font-size:0.9rem; width:100%;
+}
+.search-box input::placeholder{ color:var(--text-faint); }
+.search-box svg{ flex-shrink:0; color:var(--text-faint); }
+
+.proj-grid-all{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+.proj-card-all{
+  overflow:hidden; display:flex; flex-direction:column; position:relative;
+  transform-style:preserve-3d; will-change:transform; cursor:pointer;
+  transition:border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.proj-card-all::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.06), transparent 55%);
+  transition:opacity 0.3s ease;
+}
+.proj-card-all:hover::after{ opacity:1; }
+.proj-card-all:hover{ border-color:rgba(138,148,132,0.5); box-shadow:0 16px 32px rgba(0,0,0,0.5); }
+
+.proj-banner{ height:130px; border-bottom:1px solid var(--line); }
+.proj-banner[data-pattern="0"]{ background:
+    repeating-linear-gradient(45deg, rgba(201,98,44,0.14) 0 2px, transparent 2px 16px),
+    linear-gradient(135deg, rgba(201,98,44,0.16), rgba(138,148,132,0.06)); }
+.proj-banner[data-pattern="1"]{ background:
+    repeating-linear-gradient(-45deg, rgba(138,148,132,0.16) 0 2px, transparent 2px 16px),
+    linear-gradient(135deg, rgba(138,148,132,0.14), rgba(201,98,44,0.05)); }
+.proj-banner[data-pattern="2"]{ background:
+    radial-gradient(circle at 30% 30%, rgba(201,98,44,0.2), transparent 60%),
+    linear-gradient(160deg, var(--panel-2), var(--panel)); }
+.proj-banner[data-pattern="3"]{ background:
+    radial-gradient(circle at 70% 60%, rgba(138,148,132,0.22), transparent 60%),
+    linear-gradient(160deg, var(--panel-2), var(--panel)); }
+
+.proj-card-all-body{ padding:24px; display:flex; flex-direction:column; flex-grow:1; }
+.proj-card-all-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; }
+.proj-card-all-top h3{ font-size:1.15rem; }
+.proj-card-all .desc{ color:var(--text-dim); font-size:0.9rem; margin-bottom:16px; flex-grow:1; }
+.no-results{ text-align:center; color:var(--text-faint); padding:40px 0; }
+
+/* ---- PID Simulator ---- */
+.sim-intro{ color:var(--text-dim); max-width:70ch; margin:-20px auto 40px; text-align:center; }
+.sim-layout{ display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:start; }
+.sim-chart-wrap{ padding:22px; }
+#pidChart{ width:100%; height:240px; display:block; }
+.sim-legend{ display:flex; gap:22px; margin-top:14px; font-size:0.75rem; color:var(--text-dim); }
+.sim-legend .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+.sim-legend .dot.amber{ background:var(--amber); }
+.sim-legend .dot.sage{ background:var(--teal); }
+.sim-controls{ display:flex; flex-direction:column; gap:26px; }
+.sim-slider-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'IBM Plex Mono', monospace; font-size:0.85rem; margin-bottom:8px;
+}
+.sim-slider-head label{ color:var(--text); }
+.sim-val{ color:var(--amber); }
+input[type="range"]{
+  width:100%; height:2px; background:var(--line); appearance:none; accent-color:var(--amber);
+}
+.sim-hint{ color:var(--text-faint); font-size:0.78rem; margin-top:8px; }
 
 /* ---- Section shared ---- */
 section{padding:96px 0;}
@@ -311,13 +397,14 @@ section{padding:96px 0;}
 .view-all-wrap{ text-align:center; margin-top:44px; }
 .view-all-btn{
   font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--text);
-  background:transparent; border:1px solid var(--line); border-radius:999px;
+  background:transparent; border:1px solid var(--line);
   padding:14px 28px; cursor:pointer; display:inline-flex; align-items:center; gap:10px;
+  text-decoration:none; position:relative;
   transition:border-color 0.15s ease, color 0.15s ease;
 }
-.view-all-btn:hover{ border-color:var(--teal); color:var(--teal); }
-.view-all-btn .chev{ display:inline-block; transition:transform 0.25s ease; }
-.view-all-btn.open .chev{ transform:rotate(180deg); }
+.view-all-btn:hover{ border-color:var(--amber); color:var(--amber); }
+.view-all-btn .chev{ display:inline-block; transition:transform 0.2s ease; }
+.view-all-btn:hover .chev{ transform:translateX(3px); }
 
 #more-projects{
   display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:0;
@@ -386,4 +473,8 @@ footer{
   .telemetry-inner{ gap:20px; }
   .academic-term-head{ padding:18px 20px; }
   .course-row{ padding:14px 20px; flex-wrap:wrap; }
+  .proj-grid-all{ grid-template-columns:1fr; }
+  .projects-page-hero{ padding:100px 0 64px; }
+  .sim-layout{ grid-template-columns:1fr; }
+  .sim-intro{ margin-top:0; }
 }

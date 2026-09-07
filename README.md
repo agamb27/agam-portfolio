@@ -4,12 +4,16 @@ Built with [Vite](https://vitejs.dev), [GSAP](https://gsap.com) (ScrollTrigger),
 
 **Features:**
 - Interactive circuit-trace canvas background that glows near your cursor
-- Draggable 3D gear mechanism in the hero, built with Three.js (code-split so it loads after first paint)
-- Hero animation tied to scroll position (the gears tumble away as you scroll past), via GSAP ScrollTrigger `scrub`
+- Draggable 3D gear mechanism in the hero (desktop only — disabled on mobile), built with Three.js, code-split so it loads after first paint
+- Hero animation tied to scroll position via GSAP ScrollTrigger `scrub`
 - Live telemetry strip (clock + scroll %)
-- 3D tilt effect on project cards that follows the cursor
-- Click any "View project" to open a deep-dive modal (problem / approach / result)
+- 3D tilt effect on project cards (desktop/mouse only)
+- Academics section: expandable by term, each course can link to a notes PDF
+- A dedicated `/projects` page listing every project with search — "View all projects" on the homepage links there
+- Click any "View project" to open a deep-dive modal (problem / approach / result) — shared between the homepage and `/projects`
 - Custom favicon and Open Graph share image (`public/`)
+- **Interactive PID controller simulator** — drag P/I/D sliders and watch a live simulated system respond in real time (`src/pid-sim.js` + the Simulator section)
+- Above-the-fold content and all `.reveal` sections are visible by default in CSS and only hidden by JS right before animating — so a slow or broken script can never leave the page blank
 
 ## Run it locally
 
@@ -30,7 +34,7 @@ This works because everything in `public/` gets copied straight into the built s
 
 ## Content to personalize
 
-- Replace all placeholder projects in `index.html` **and** `src/projects-data.js` (the modal reads from the data file — keep the `data-project` id the same in both places, or update both)
+- Replace all placeholder projects in `src/projects-data.js` — this single file now feeds both the homepage's 3 featured cards and the full `/projects` page, plus the deep-dive modal
 - Edit `src/academics-data.js` to match your real terms and courses
 - Update the email, LinkedIn, GitHub links, and resume link in the Contact section
 - Swap the "YOUR CO." experience card once you have a real internship/co-op
