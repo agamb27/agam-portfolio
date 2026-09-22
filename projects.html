@@ -52,6 +52,8 @@
     </div>
     <div class="proj-grid-all tilt-scene" id="allProjectsGrid"></div>
     <p class="no-results mono" id="noResults" style="display:none;">No projects match that search.</p>
+
+    <p class="academics-pointer mono">Looking for coursework and course notes instead? <a href="/#academics">See Academics →</a></p>
   </section>
 </main>
 
@@ -59,13 +61,14 @@
   <div class="modal-panel panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="tick-bl"></div><div class="tick-br"></div>
     <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
-    <div class="modal-banner"></div>
+    <div class="modal-banner" id="modal-banner"></div>
     <div class="modal-body">
       <div class="modal-top">
         <h3 id="modal-title"></h3>
         <span class="tag" id="modal-status"></span>
       </div>
       <div class="stack" id="modal-stack"></div>
+      <div class="modal-media" id="modal-media"></div>
       <div class="modal-section">
         <h4>Problem</h4>
         <p id="modal-problem"></p>
@@ -78,6 +81,7 @@
         <h4>Result</h4>
         <p id="modal-result"></p>
       </div>
+      <div class="modal-links" id="modal-links"></div>
     </div>
   </div>
 </div>

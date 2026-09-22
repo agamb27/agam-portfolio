@@ -8,23 +8,48 @@ export function initProjectModal() {
   if (!overlay) return { open() {} };
 
   const modalClose = document.getElementById('modal-close');
+  const modalBanner = document.getElementById('modal-banner');
+  const modalMedia = document.getElementById('modal-media');
   const modalTitle = document.getElementById('modal-title');
   const modalStatus = document.getElementById('modal-status');
   const modalStack = document.getElementById('modal-stack');
   const modalProblem = document.getElementById('modal-problem');
   const modalApproach = document.getElementById('modal-approach');
   const modalResult = document.getElementById('modal-result');
+  const modalLinks = document.getElementById('modal-links');
 
   function open(id) {
     const p = projects[id];
     if (!p) return;
     modalTitle.textContent = p.title;
     modalStatus.textContent = p.status;
-    modalStatus.classList.toggle('amber', p.status.toLowerCase().includes('progress'));
+    modalStatus.classList.toggle(
+      'amber',
+      p.status.toLowerCase().includes('progress') || p.status.toLowerCase().includes('planned')
+    );
     modalStack.innerHTML = p.stack.map((s) => `<span>${s}</span>`).join('');
     modalProblem.textContent = p.problem;
     modalApproach.textContent = p.approach;
     modalResult.textContent = p.result;
+
+    if (modalBanner) {
+      modalBanner.style.backgroundImage = p.banner ? `url("${p.banner}")` : '';
+      modalBanner.classList.toggle('has-image', Boolean(p.banner));
+    }
+
+    if (modalMedia) {
+      modalMedia.innerHTML = p.video
+        ? `<video controls preload="metadata" ${p.banner ? `poster="${p.banner}"` : ''} src="${p.video}"></video>`
+        : '';
+    }
+
+    if (modalLinks) {
+      modalLinks.innerHTML =
+        p.links && p.links.length
+          ? p.links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} →</a>`).join('')
+          : '';
+    }
+
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -32,6 +57,7 @@ export function initProjectModal() {
   function close() {
     overlay.classList.remove('open');
     document.body.style.overflow = '';
+    if (modalMedia) modalMedia.innerHTML = ''; // stop any playing video
   }
 
   document.addEventListener('click', (e) => {

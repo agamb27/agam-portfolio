@@ -243,6 +243,7 @@ nav.wrap{ display:flex; align-items:center; justify-content:space-between; heigh
 .proj-card-all:hover{ border-color:rgba(138,148,132,0.5); box-shadow:0 16px 32px rgba(0,0,0,0.5); }
 
 .proj-banner{ height:130px; border-bottom:1px solid var(--line); }
+.proj-banner.has-image{ background-size:cover; background-position:center; background-repeat:no-repeat; }
 .proj-banner[data-pattern="0"]{ background:
     repeating-linear-gradient(45deg, rgba(201,98,44,0.14) 0 2px, transparent 2px 16px),
     linear-gradient(135deg, rgba(201,98,44,0.16), rgba(138,148,132,0.06)); }
@@ -261,6 +262,9 @@ nav.wrap{ display:flex; align-items:center; justify-content:space-between; heigh
 .proj-card-all-top h3{ font-size:1.15rem; }
 .proj-card-all .desc{ color:var(--text-dim); font-size:0.9rem; margin-bottom:16px; flex-grow:1; }
 .no-results{ text-align:center; color:var(--text-faint); padding:40px 0; }
+.academics-pointer{ text-align:center; color:var(--text-faint); font-size:0.8rem; margin-top:24px; }
+.academics-pointer a{ color:var(--teal); text-decoration:none; }
+.academics-pointer a:hover{ color:var(--amber); }
 
 /* ---- PID Simulator ---- */
 .sim-intro{ color:var(--text-dim); max-width:70ch; margin:-20px auto 40px; text-align:center; }
@@ -380,7 +384,12 @@ section{padding:96px 0;}
 }
 .proj-card:hover::after{ opacity:1; }
 .proj-card:hover{ border-color:rgba(138,148,132,0.4); box-shadow:0 16px 32px rgba(0,0,0,0.4); }
-.proj-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+.proj-card .proj-banner{
+  height:160px; margin:-28px -28px 20px; border-bottom:1px solid var(--line);
+}
+.proj-top{ display:flex; justify-content:flex-start; align-items:flex-start; margin-bottom:20px; }
+.proj-top .proj-num{ margin-left:auto; }
+.proj-card .proj-banner + .proj-top{ margin-bottom:14px; }
 .proj-icon{
   width:40px; height:40px; display:flex; align-items:center; justify-content:center;
   background:rgba(138,148,132,0.08); border:1px solid rgba(138,148,132,0.3); color:var(--teal);
@@ -432,7 +441,7 @@ footer{
 }
 .modal-overlay.open{ opacity:1; pointer-events:auto; }
 .modal-panel{
-  max-width:640px; width:100%; max-height:85vh; overflow-y:auto;
+  max-width:680px; width:100%; max-height:85vh; overflow-y:auto;
   transform:translateY(18px); transition:transform 0.3s ease;
 }
 .modal-overlay.open .modal-panel{ transform:translateY(0); }
@@ -450,16 +459,30 @@ footer{
     linear-gradient(135deg, rgba(201,98,44,0.14), rgba(138,148,132,0.08));
   border-bottom:1px solid var(--line);
 }
+.modal-banner.has-image{
+  height:240px; background-size:cover; background-position:center; background-repeat:no-repeat;
+}
 .modal-body{ padding:28px 32px 34px; }
 .modal-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
 .modal-top h3{ font-size:1.5rem; }
 .modal-body .stack{ margin-bottom:22px; }
+.modal-media:empty{ display:none; }
+.modal-media{ margin-bottom:24px; }
+.modal-media video{ width:100%; display:block; border:1px solid var(--line); background:#000; }
 .modal-section{ margin-bottom:18px; }
 .modal-section h4{
   font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em;
   color:var(--teal); margin-bottom:6px; text-transform:uppercase;
 }
 .modal-section p{ color:var(--text-dim); font-size:0.95rem; }
+.modal-links:empty{ display:none; }
+.modal-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+.modal-links a{
+  font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--amber);
+  text-decoration:none; border:1px solid var(--line); padding:9px 16px;
+  transition:border-color 0.15s ease;
+}
+.modal-links a:hover{ border-color:var(--amber); }
 
 @media (max-width:860px){
   .navlinks{ display:none; }

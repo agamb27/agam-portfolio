@@ -231,45 +231,45 @@
       </div>
 
       <div class="proj-grid tilt-scene">
-        <div class="proj-card panel reveal" data-project="line-follower">
+        <div class="proj-card panel reveal" data-project="rubber-band-car">
           <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-banner has-image" style="background-image:url('/projects/rubber-band-car/banner.jpg')"></div>
           <div class="proj-top">
-            <div class="proj-icon">&lt;/&gt;</div>
             <span class="proj-num mono">01</span>
           </div>
-          <h3>Line-Following Robot</h3>
-          <p class="desc">Placeholder — swap in your real project. Two-wheeled autonomous robot using IR sensors and a PID loop to follow a track.</p>
-          <div class="stack"><span>Arduino</span><span>C++</span><span>PID</span></div>
-          <a href="#" class="proj-link" data-project="line-follower">View project →</a>
+          <h3>Rubber-Band Powered Self-Parking Car</h3>
+          <p class="desc">A wind-up, elastic-powered car built to knock over Jenga blocks and coast to a stop in a marked zone — for MEC322.</p>
+          <div class="stack"><span>SolidWorks</span><span>Laser Cutting</span><span>Gear Trains</span></div>
+          <a href="#" class="proj-link" data-project="rubber-band-car">View project →</a>
         </div>
 
-        <div class="proj-card panel reveal" data-project="pcb-power">
+        <div class="proj-card panel reveal" data-project="mte301-warehouse">
           <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-banner has-image" style="background-image:url('/projects/mte301-warehouse/banner.jpg')"></div>
           <div class="proj-top">
-            <div class="proj-icon">&lt;/&gt;</div>
             <span class="proj-num mono">02</span>
           </div>
-          <h3>Custom PCB Power Board</h3>
-          <p class="desc">Placeholder — swap in your real project. Designed and fabricated a regulated power distribution PCB, schematic through layout.</p>
-          <div class="stack"><span>KiCad</span><span>PCB</span></div>
-          <a href="#" class="proj-link" data-project="pcb-power">View project →</a>
+          <h3>Automated Warehouse Sorting System</h3>
+          <p class="desc">A C++/SFML simulation that sorts packages into five bins using a strict priority hierarchy — for MTE301.</p>
+          <div class="stack"><span>C++</span><span>SFML</span><span>Algorithms</span></div>
+          <a href="#" class="proj-link" data-project="mte301-warehouse">View project →</a>
         </div>
 
-        <div class="proj-card panel reveal" data-project="cad-mechanism">
+        <div class="proj-card panel reveal" data-project="robotic-hand">
           <div class="tick-bl"></div><div class="tick-br"></div>
           <div class="proj-top">
             <div class="proj-icon">&lt;/&gt;</div>
             <span class="proj-num mono">03</span>
           </div>
-          <h3>CAD Mechanism Study</h3>
-          <p class="desc">Placeholder — swap in your real project. Modeled and simulated a four-bar linkage, analyzing motion before manufacturing drawings.</p>
-          <div class="stack"><span>SolidWorks</span><span>Motion Study</span></div>
-          <a href="#" class="proj-link" data-project="cad-mechanism">View project →</a>
+          <h3>Vision-Based Robotic Hand Teleoperation</h3>
+          <p class="desc">A 5-DOF robotic hand that mirrors your real hand's finger movements in real time through a webcam — no gloves required.</p>
+          <div class="stack"><span>OpenCV</span><span>MediaPipe</span><span>Arduino</span></div>
+          <a href="#" class="proj-link" data-project="robotic-hand">View project →</a>
         </div>
       </div>
 
       <div class="view-all-wrap reveal">
-        <a class="view-all-btn" href="/projects">View all projects (6) <span class="chev">→</span></a>
+        <a class="view-all-btn" href="/projects">View all projects (4) <span class="chev">→</span></a>
       </div>
     </div>
   </section>
@@ -315,13 +315,14 @@
   <div class="modal-panel panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="tick-bl"></div><div class="tick-br"></div>
     <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
-    <div class="modal-banner"></div>
+    <div class="modal-banner" id="modal-banner"></div>
     <div class="modal-body">
       <div class="modal-top">
         <h3 id="modal-title"></h3>
         <span class="tag" id="modal-status"></span>
       </div>
       <div class="stack" id="modal-stack"></div>
+      <div class="modal-media" id="modal-media"></div>
       <div class="modal-section">
         <h4>Problem</h4>
         <p id="modal-problem"></p>
@@ -334,6 +335,7 @@
         <h4>Result</h4>
         <p id="modal-result"></p>
       </div>
+      <div class="modal-links" id="modal-links"></div>
     </div>
   </div>
 </div>

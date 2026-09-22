@@ -14,16 +14,18 @@ const searchInput = document.getElementById('projectSearch');
 const noResults = document.getElementById('noResults');
 
 function cardHTML(id, p, i) {
-  const isProgress = p.status.toLowerCase().includes('progress');
+  const isSpecial = p.status.toLowerCase().includes('progress') || p.status.toLowerCase().includes('planned');
   const searchBlob = [p.title, p.summary, ...p.stack].join(' ').toLowerCase();
+  const bannerStyle = p.banner ? ` style="background-image:url('${p.banner}')"` : '';
+  const bannerAttrs = p.banner ? '' : ` data-pattern="${i % 4}"`;
   return `
     <div class="proj-card-all panel" data-project="${id}" data-search="${searchBlob}">
       <div class="tick-bl"></div><div class="tick-br"></div>
-      <div class="proj-banner" data-pattern="${i % 4}"></div>
+      <div class="proj-banner${p.banner ? ' has-image' : ''}"${bannerAttrs}${bannerStyle}></div>
       <div class="proj-card-all-body">
         <div class="proj-card-all-top">
           <h3>${p.title}</h3>
-          <span class="tag${isProgress ? ' amber' : ''}">${p.status}</span>
+          <span class="tag${isSpecial ? ' amber' : ''}">${p.status}</span>
         </div>
         <p class="desc">${p.summary}</p>
         <div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
