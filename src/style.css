@@ -319,6 +319,13 @@ section{padding:96px 0;}
 .exed-card h3{ font-size:1.4rem; margin-bottom:8px; }
 .exed-card .sub{ font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--text-dim); margin-bottom:18px; }
 .exed-card p{ color:var(--text-dim); }
+.exed-bullets{ list-style:none; }
+.exed-bullets li{
+  color:var(--text-dim); font-size:0.92rem; line-height:1.5;
+  padding-left:16px; position:relative; margin-bottom:10px;
+}
+.exed-bullets li:last-child{ margin-bottom:0; }
+.exed-bullets li::before{ content:"—"; position:absolute; left:0; color:var(--amber); }
 .exed-link{ display:inline-flex; align-items:center; gap:6px; margin-top:18px; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--teal); text-decoration:none; }
 .exed-link:hover{ color:var(--amber); }
 
