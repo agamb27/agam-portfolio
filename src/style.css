@@ -360,7 +360,7 @@ section{padding:96px 0;}
 .course-row .course-chev{ font-size:0.75rem; color:var(--text-faint); transition:transform 0.2s ease; }
 .course-row.open .course-chev{ transform:rotate(90deg); }
 .course-notes{ height:0; overflow:hidden; background:var(--panel-2); }
-.course-notes-inner{ padding:16px 28px 20px 28px; }
+.course-notes-inner{ padding:16px 28px 20px 28px; display:flex; flex-wrap:wrap; gap:10px; }
 .course-notes-inner a{
   display:inline-flex; align-items:center; gap:8px;
   font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--amber); text-decoration:none;
@@ -469,6 +469,8 @@ footer{
 .modal-media:empty{ display:none; }
 .modal-media{ margin-bottom:24px; }
 .modal-media video{ width:100%; display:block; border:1px solid var(--line); background:#000; }
+.modal-media img{ width:100%; display:block; border:1px solid var(--line); margin-top:10px; }
+.modal-media video + img{ margin-top:12px; }
 .modal-section{ margin-bottom:18px; }
 .modal-section h4{
   font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em;

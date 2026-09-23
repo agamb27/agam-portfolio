@@ -90,6 +90,9 @@ try {
   const academicsList = document.getElementById('academicsList');
 
 function courseRowHTML(course) {
+  const resources = [];
+  if (course.link) resources.push(`<a href="${course.link}" target="_blank" rel="noopener">🔗 Course description →</a>`);
+  if (course.notes) resources.push(`<a href="${course.notes}" target="_blank" rel="noopener">📄 Open course notes (PDF) →</a>`);
   return `
     <div class="course-row" data-code="${course.code}">
       <span class="course-code mono">${course.code}</span>
@@ -98,11 +101,7 @@ function courseRowHTML(course) {
     </div>
     <div class="course-notes">
       <div class="course-notes-inner">
-        ${
-          course.notes
-            ? `<a href="${course.notes}" target="_blank" rel="noopener">📄 Open course notes (PDF) →</a>`
-            : `<span class="no-notes">Notes not uploaded yet.</span>`
-        }
+        ${resources.length ? resources.join('') : `<span class="no-notes">Notes not uploaded yet.</span>`}
       </div>
     </div>
   `;
@@ -131,7 +130,7 @@ if (academicsList) {
   academicsList.querySelectorAll('.academic-term').forEach((termEl, i) => {
     const head = termEl.querySelector('.academic-term-head');
     const body = termEl.querySelector('.term-courses');
-    const isLast = i === terms.length - 1; // open the most recent term by default
+    const shouldOpen = terms[i].current === true;
 
     function setOpen(open) {
       termEl.classList.toggle('open', open);
@@ -145,7 +144,7 @@ if (academicsList) {
     }
 
     head.addEventListener('click', () => setOpen(!termEl.classList.contains('open')));
-    if (isLast) setOpen(true);
+    if (shouldOpen) setOpen(true);
   });
 
   academicsList.querySelectorAll('.course-row').forEach((row) => {

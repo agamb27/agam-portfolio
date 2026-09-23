@@ -28,10 +28,10 @@
     <div class="brand">AGAM<span>.</span>BOLA</div>
     <ul class="navlinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#academics">Academics</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#simulator">Simulator</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="navtoggle" id="navToggle" aria-label="Toggle menu">
@@ -40,10 +40,10 @@
   </nav>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#about">About</a>
+    <a href="#projects">Projects</a>
     <a href="#academics">Academics</a>
     <a href="#experience">Experience</a>
     <a href="#simulator">Simulator</a>
-    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </div>
 </header>
@@ -62,8 +62,8 @@
       <p class="lede" data-hero>Third-year mechatronics student at TMU, building at the intersection of mechanical design, embedded electronics, and the software that controls them.</p>
       <div class="hero-ctas" data-hero>
         <a href="#projects" class="btn primary">View projects</a>
-        <a href="https://github.com/yourhandle" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
-        <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
+        <a href="https://github.com/agamb27" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        <a href="https://www.linkedin.com/home?originalSubdomain=ca" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
       </div>
       <div class="scroll-cue" data-hero>
         <span>SCROLL</span>
@@ -89,9 +89,12 @@
       </div>
       <div class="about-grid">
         <div class="reveal">
-          <p>I'm going into my third year of Mechatronics Engineering at TMU, which means I get to be a little bit mechanical engineer, a little bit electrical engineer, and a little bit software developer — and I like it that way.</p>
-          <p>I'm drawn to projects where a physical system needs to be sensed, controlled, and reasoned about: robotics, automation, and the embedded systems underneath them. Outside coursework, I like taking things apart to understand how they work, then rebuilding them better.</p>
-          <p>Right now I'm looking for opportunities to apply what I'm learning to real hardware — a co-op, a research project, or something I'm building on my own.</p>
+          <p>Hi, I'm Agam. I'm a Mechatronics Engineering student at Toronto Metropolitan University with a strong interest in robotics, automation, and the connection between hardware and software.</p>
+          <p>I enjoy working on projects where I can take an idea and turn it into something real. Whether I'm programming, designing mechanical components, working with sensors and electronics, or troubleshooting a system, I like learning by building and figuring things out along the way.</p>
+          <p>My main interests are robotics, embedded systems, automation, and intelligent hardware. I am especially interested in projects that combine mechanical design, electronics, and programming into one complete system.</p>
+          <p>I take pride in being someone people can rely on to get the job done. I am always ready to put in the work, learn what is needed, and find a way forward when things get difficult.</p>
+          <p>Outside of school, I am always looking for ways to improve my technical skills and take on projects that challenge me. My goal is to continue gaining hands on engineering experience and eventually work on technology that solves real problems and has a meaningful impact.</p>
+          <p>This portfolio is a collection of the projects, experiences, and skills I have developed throughout my engineering journey.</p>
         </div>
         <div class="stat-panel panel reveal">
           <div class="tick-bl"></div><div class="tick-br"></div>
@@ -231,45 +234,45 @@
       </div>
 
       <div class="proj-grid tilt-scene">
+        <div class="proj-card panel reveal" data-project="robotic-hand">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top">
+            <div class="proj-icon">&lt;/&gt;</div>
+            <span class="proj-num mono">01</span>
+          </div>
+          <h3>Computer Vision Robotic Hand Controller</h3>
+          <p class="desc">A 5-DOF robotic hand that mirrors your real hand's finger movements in real time through a webcam — no gloves required.</p>
+          <div class="stack"><span>OpenCV</span><span>MediaPipe</span><span>Arduino</span></div>
+          <a href="#" class="proj-link" data-project="robotic-hand">View project →</a>
+        </div>
+
+        <div class="proj-card panel reveal" data-project="cpm-scheduler">
+          <div class="tick-bl"></div><div class="tick-br"></div>
+          <div class="proj-top">
+            <div class="proj-icon">&lt;/&gt;</div>
+            <span class="proj-num mono">02</span>
+          </div>
+          <h3>Project Timeline Risk Analyzer</h3>
+          <p class="desc">A browser-based critical path scheduler with a Monte Carlo risk simulation on the project finish date.</p>
+          <div class="stack"><span>JavaScript</span><span>Critical Path Method</span><span>Monte Carlo</span></div>
+          <a href="#" class="proj-link" data-project="cpm-scheduler">View project →</a>
+        </div>
+
         <div class="proj-card panel reveal" data-project="rubber-band-car">
           <div class="tick-bl"></div><div class="tick-br"></div>
           <div class="proj-banner has-image" style="background-image:url('/projects/rubber-band-car/banner.jpg')"></div>
           <div class="proj-top">
-            <span class="proj-num mono">01</span>
+            <span class="proj-num mono">03</span>
           </div>
           <h3>Rubber-Band Powered Self-Parking Car</h3>
           <p class="desc">A wind-up, elastic-powered car built to knock over Jenga blocks and coast to a stop in a marked zone — for MEC322.</p>
           <div class="stack"><span>SolidWorks</span><span>Laser Cutting</span><span>Gear Trains</span></div>
           <a href="#" class="proj-link" data-project="rubber-band-car">View project →</a>
         </div>
-
-        <div class="proj-card panel reveal" data-project="mte301-warehouse">
-          <div class="tick-bl"></div><div class="tick-br"></div>
-          <div class="proj-banner has-image" style="background-image:url('/projects/mte301-warehouse/banner.jpg')"></div>
-          <div class="proj-top">
-            <span class="proj-num mono">02</span>
-          </div>
-          <h3>Automated Warehouse Sorting System</h3>
-          <p class="desc">A C++/SFML simulation that sorts packages into five bins using a strict priority hierarchy — for MTE301.</p>
-          <div class="stack"><span>C++</span><span>SFML</span><span>Algorithms</span></div>
-          <a href="#" class="proj-link" data-project="mte301-warehouse">View project →</a>
-        </div>
-
-        <div class="proj-card panel reveal" data-project="robotic-hand">
-          <div class="tick-bl"></div><div class="tick-br"></div>
-          <div class="proj-top">
-            <div class="proj-icon">&lt;/&gt;</div>
-            <span class="proj-num mono">03</span>
-          </div>
-          <h3>Vision-Based Robotic Hand Teleoperation</h3>
-          <p class="desc">A 5-DOF robotic hand that mirrors your real hand's finger movements in real time through a webcam — no gloves required.</p>
-          <div class="stack"><span>OpenCV</span><span>MediaPipe</span><span>Arduino</span></div>
-          <a href="#" class="proj-link" data-project="robotic-hand">View project →</a>
-        </div>
       </div>
 
       <div class="view-all-wrap reveal">
-        <a class="view-all-btn" href="/projects">View all projects (4) <span class="chev">→</span></a>
+        <a class="view-all-btn" href="/projects">View all projects (6) <span class="chev">→</span></a>
       </div>
     </div>
   </section>
@@ -281,20 +284,20 @@
         <h2>Let's build something</h2>
       </div>
       <div class="pinout reveal">
-        <a class="pin" href="mailto:your.email@example.com">
+        <a class="pin" href="mailto:agamb770@gmail.com">
           <span class="pin-num mono">PIN 1</span>
           <span class="pin-label mono">EMAIL</span>
-          <span class="pin-value">your.email@example.com</span>
+          <span class="pin-value">agamb770@gmail.com</span>
         </a>
-        <a class="pin" href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">
+        <a class="pin" href="https://www.linkedin.com/home?originalSubdomain=ca" target="_blank" rel="noopener">
           <span class="pin-num mono">PIN 2</span>
           <span class="pin-label mono">LINKEDIN</span>
-          <span class="pin-value">/in/yourhandle</span>
+          <span class="pin-value">Agam Bola</span>
         </a>
-        <a class="pin" href="https://github.com/yourhandle" target="_blank" rel="noopener">
+        <a class="pin" href="https://github.com/agamb27" target="_blank" rel="noopener">
           <span class="pin-num mono">PIN 3</span>
           <span class="pin-label mono">GITHUB</span>
-          <span class="pin-value">@yourhandle</span>
+          <span class="pin-value">@agamb27</span>
         </a>
         <a class="pin" href="#">
           <span class="pin-num mono">PIN 4</span>

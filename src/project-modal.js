@@ -38,9 +38,14 @@ export function initProjectModal() {
     }
 
     if (modalMedia) {
-      modalMedia.innerHTML = p.video
-        ? `<video controls preload="metadata" ${p.banner ? `poster="${p.banner}"` : ''} src="${p.video}"></video>`
-        : '';
+      let mediaHTML = '';
+      if (p.video) {
+        mediaHTML += `<video controls preload="metadata" ${p.banner ? `poster="${p.banner}"` : ''} src="${p.video}"></video>`;
+      }
+      if (p.gallery && p.gallery.length) {
+        mediaHTML += p.gallery.map((src) => `<img src="${src}" alt="">`).join('');
+      }
+      modalMedia.innerHTML = mediaHTML;
     }
 
     if (modalLinks) {
