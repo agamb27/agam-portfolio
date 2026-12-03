@@ -55,7 +55,15 @@ export const projects = {
     summary: 'Rewrote my own course notes into full LaTeX-typeset mini-textbooks — theory, worked examples, and theorems — usable by any student, not just TMU\'s.',
     problem: 'Lecture notes are messy and disorganized to study from months later. I wanted a real reference for each course: complete, correct, and readable on its own without needing the original lectures.',
     approach: 'Rebuilt my self-made notes for each course from scratch in Overleaf/LaTeX, covering the full course content with proper theorem statements, derivations, and several worked examples per topic — structured like an actual textbook rather than a slide deck. Course-specific enough to map directly onto TMU\'s syllabi, but written so the underlying material stands on its own for any student taking an equivalent course elsewhere.',
-    result: 'Several are finished, more are in progress. PDFs are being added course by course — check back for downloads.',
+    result: '6 finished so far — Calculus I, Linear Algebra, Physics: Mechanics, Physics: Waves and Fields, General Chemistry, and Engineering Graphical Communication — with more in progress. Also browsable from each course\'s entry in the Academics section below.',
+    links: [
+      { label: 'MTH140 — Calculus I (PDF)', href: '/notes/mth140.pdf' },
+      { label: 'MTH141 — Linear Algebra (PDF)', href: '/notes/mth141.pdf' },
+      { label: 'PCS211 — Physics: Mechanics (PDF)', href: '/notes/pcs211.pdf' },
+      { label: 'PCS125 — Physics: Waves and Fields (PDF)', href: '/notes/pcs125.pdf' },
+      { label: 'CHY102 — General Chemistry (PDF)', href: '/notes/chy102.pdf' },
+      { label: 'MEC222 — Engineering Graphical Communication (PDF)', href: '/notes/mec222.pdf' },
+    ],
   },
 
   'mte301-warehouse': {

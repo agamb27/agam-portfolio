@@ -13,10 +13,10 @@ export const terms = [
     label: 'Fall 2024',
     courses: [
       { code: 'CEN100', name: 'Introduction to Engineering', link: `${base}/common-engineering/CEN/100.html`, notes: null },
-      { code: 'CHY102', name: 'General Chemistry', link: `${base}/chemistry/CHY/102.html`, notes: null },
-      { code: 'MTH140', name: 'Calculus I', link: `${base}/mathematics/MTH/140.html`, notes: null },
-      { code: 'MTH141', name: 'Linear Algebra', link: `${base}/mathematics/MTH/141.html`, notes: null },
-      { code: 'PCS211', name: 'Physics: Mechanics', link: `${base}/physics/PCS/211.html`, notes: null },
+      { code: 'CHY102', name: 'General Chemistry', link: `${base}/chemistry/CHY/102.html`, notes: '/notes/chy102.pdf' },
+      { code: 'MTH140', name: 'Calculus I', link: `${base}/mathematics/MTH/140.html`, notes: '/notes/mth140.pdf' },
+      { code: 'MTH141', name: 'Linear Algebra', link: `${base}/mathematics/MTH/141.html`, notes: '/notes/mth141.pdf' },
+      { code: 'PCS211', name: 'Physics: Mechanics', link: `${base}/physics/PCS/211.html`, notes: '/notes/pcs211.pdf' },
     ],
   },
   {
@@ -25,10 +25,10 @@ export const terms = [
     courses: [
       { code: 'CPS188', name: 'Computer Programming Fundamentals', link: `${base}/computer-science/CPS/188.html`, notes: null },
       { code: 'ECN801', name: 'Principles of Engineering Economics', link: `${base}/economics/ECN/801.html`, notes: null },
-      { code: 'MEC222', name: 'Engineering Graphical Communication', link: `${base}/mechanical-engineering/MEC/222.html`, notes: null },
+      { code: 'MEC222', name: 'Engineering Graphical Communication', link: `${base}/mechanical-engineering/MEC/222.html`, notes: '/notes/mec222.pdf' },
       { code: 'MTH240', name: 'Calculus II', link: `${base}/mathematics/MTH/240.html`, notes: null },
       { code: 'MTL200', name: 'Materials Science Fundamentals', link: `${base}/mechanical-engineering/MTL/200.html`, notes: null },
-      { code: 'PCS125', name: 'Physics: Waves and Fields', link: `${base}/physics/PCS/125.html`, notes: null },
+      { code: 'PCS125', name: 'Physics: Waves and Fields', link: `${base}/physics/PCS/125.html`, notes: '/notes/pcs125.pdf' },
     ],
   },
   {
